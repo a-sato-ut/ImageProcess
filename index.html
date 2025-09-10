@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>画像透過ツール</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>画像透過ツール</h1>
+  </header>
+  <main>
+    <section class="controls">
+      <div class="control-group">
+        <label>画像をアップロード
+          <input type="file" id="fileInput" accept="image/*">
+        </label>
+        <button id="resetBtn" disabled>リセット</button>
+      </div>
+
+      <div class="control-group">
+        <label>残す色の範囲（RGB）</label>
+        <div class="row">
+          <div class="range-pair">
+            <span>R</span>
+            <input type="range" id="rMin" min="0" max="255" value="0">
+            <input type="range" id="rMax" min="0" max="255" value="0">
+            <span class="mini" id="rMinVal">0</span>
+            <span class="mini" id="rMaxVal">0</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="range-pair">
+            <span>G</span>
+            <input type="range" id="gMin" min="0" max="255" value="0">
+            <input type="range" id="gMax" min="0" max="255" value="0">
+            <span class="mini" id="gMinVal">0</span>
+            <span class="mini" id="gMaxVal">0</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="range-pair">
+            <span>B</span>
+            <input type="range" id="bMin" min="0" max="255" value="0">
+            <input type="range" id="bMax" min="0" max="255" value="0">
+            <span class="mini" id="bMinVal">0</span>
+            <span class="mini" id="bMaxVal">0</span>
+          </div>
+        </div>
+        <div class="row">
+          <input type="color" id="colorPicker" value="#000000" title="選択色をmin=maxに設定">
+          <button id="eyedropBtn" title="スポイト（min=maxに設定）">スポイト</button>
+          <span class="hint">画像をクリックでも取得できます（範囲幅0に設定）</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>モルフォロジー（膨張・収縮）</label>
+        <div class="row">
+          <label>膨張回数: <span id="dilateVal">2</span></label>
+          <input type="range" id="dilateIter" min="0" max="20" value="2">
+        </div>
+        <div class="row">
+          <label>収縮回数: <span id="erodeVal">2</span></label>
+          <input type="range" id="erodeIter" min="0" max="20" value="2">
+        </div>
+        <div class="row">
+          <label>カーネルサイズ: <span id="kernelVal">3</span></label>
+          <input type="range" id="kernelSize" min="1" max="15" step="2" value="3">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>残した部分の色</label>
+        <div class="row">
+          <label><input type="radio" name="fillMode" value="original" checked> 元の色</label>
+          <label><input type="radio" name="fillMode" value="white"> 白</label>
+          <label><input type="radio" name="fillMode" value="black"> 黒</label>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>中央クロップ倍率: <span id="cropVal">0.99</span></label>
+        <input type="range" id="cropScale" min="0.80" max="1.00" step="0.01" value="0.99">
+      </div>
+
+      <div class="control-group actions">
+        <button id="downloadBtn" disabled>PNGとして保存</button>
+      </div>
+    </section>
+
+    <section class="canvas-wrap">
+      <div class="canvas-col">
+        <h2>元画像</h2>
+        <canvas id="srcCanvas"></canvas>
+      </div>
+      <div class="canvas-col">
+        <h2>結果プレビュー</h2>
+        <canvas id="outCanvas" class="checker"></canvas>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <small>処理はすべてローカル（ブラウザ内）で行われます。 | 公開ページ: <a href="https://a-sato-ut.github.io/ImageProcess" target="_blank" rel="noopener noreferrer">https://a-sato-ut.github.io/ImageProcess</a></small>
+  </footer>
+
+  <script src="app.js"></script>
+  
+</body>
+  
+</html>
+
